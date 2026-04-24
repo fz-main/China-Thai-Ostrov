@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>China Thai | Asijská kuchyně Ostrov</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0e0c0a;
+            color: #fef3e2;
+            overflow-x: hidden;
+        }
+        /* ФИКСИРОВАННЫЙ АНИМИРОВАННЫЙ ФОН (азиатские мотивы) */
+        #asian-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+        .site-content {
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(1.2px);
+        }
+        /* АНИМАЦИЯ ОТКРЫТИЯ — палочки и рис */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1510;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.2s cubic-bezier(0.2, 0.9, 0.6, 1);
+            pointer-events: none;
+        }
+        .intro-overlay.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .asian-intro {
+            text-align: center;
+            animation: ricePop 1.4s ease-out forwards;
+        }
+        .asian-intro span {
+            font-size: 100px;
+            display: inline-block;
+            animation: chopstickMove 0.8s infinite alternate;
+        }
+        .asian-intro p {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, #ffd966, #ff884d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        @keyframes ricePop {
+            0% { opacity: 0; transform: scale(0.6); filter: blur(6px);}
+            40% { opacity: 1; transform: scale(1.2); filter: blur(0);}
+            100% { opacity: 0; transform: scale(0.9); visibility: hidden;}
+        }
+        @keyframes chopstickMove {
+            0% { transform: rotate(-10deg) translateX(-5px);}
+            100% { transform: rotate(10deg) translateX(5px);}
+        }
+        /* НАВИГАЦИЯ */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 5%;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid #e25822;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffb347, #ff6633);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .lang-btn {
+            background: none;
+            border: 1px solid #e25822;
+            color: #ffb374;
+            padding: 5px 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: 0.2s;
+            font-size: 13px;
+        }
+        .lang-btn.active, .lang-btn:hover {
+            background: #e25822;
+            color: #0e0c0a;
+            border-color: #e25822;
+        }
+        section {
+            padding: 80px 6%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: clamp(2.8rem, 8vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff2e0, #ffa559);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .rating {
+            display: inline-flex;
+            gap: 12px;
+            align-items: center;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(4px);
+            padding: 6px 20px;
+            border-radius: 60px;
+            margin-bottom: 20px;
+        }
+        .stars {
+            color: #ffaa33;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+        .price-badge {
+            background: #b33c00cc;
+            border-radius: 50px;
+            padding: 4px 15px;
+            font-weight: bold;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 20px 0;
+        }
+        .btn {
+            background: #e25822;
+            border: none;
+            padding: 14px 38px;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px #e25822;
+            background: #ff6a2e;
+        }
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            background: rgba(0,0,0,0.6);
+            padding: 15px 25px;
+            border-radius: 60px;
+            margin-top: 35px;
+            font-size: 0.9rem;
+        }
+        .cash-only {
+            background: #7a2e00;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-weight: bold;
+        }
+        .grid-3, .menu-grid, .assort-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+            margin-top: 45px;
+        }
+        .card {
+            background: rgba(25, 20, 15, 0.75);
+            backdrop-filter: blur(8px);
+            padding: 28px 20px;
+            border-radius: 32px;
+            border: 1px solid rgba(226, 88, 34, 0.45);
+            transition: 0.25s;
+            text-align: center;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #e25822;
+            background: rgba(0, 0, 0, 0.8);
+        }
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: #ffaa77;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .review-card {
+            text-align: left;
+            border-left: 5px solid #e25822;
+        }
+        .review-name {
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #ffcb9a;
+        }
+        @media (max-width: 720px) {
+            section { padding: 50px 5%;}
+            .section-title { font-size: 1.9rem;}
+            .navbar { flex-direction: column; gap: 12px; }
+            .info-row { flex-direction: column; align-items: center; gap: 10px; border-radius: 30px;}
+        }
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            border-top: 1px solid rgba(226,88,34,0.5);
+            background: #070503;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="asian-bg"></canvas>
+
+<!-- Анимация открытия -->
+<div class="intro-overlay" id="introOverlay">
+    <div class="asian-intro">
+        <span>🥢🍚</span>
+        <p>CHINA THAI</p>
+    </div>
+</div>
+
+<div class="site-content" style="opacity:0; transition: opacity 1s ease;">
+    <div class="navbar">
+        <div class="logo">🐉 CHINA THAI 🥢</div>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="cz">ČESKY</button>
+            <button class="lang-btn" data-lang="en">ENGLISH</button>
+            <button class="lang-btn" data-lang="de">DEUTSCH</button>
+            <button class="lang-btn" data-lang="ru">РУССКИЙ</button>
+        </div>
+    </div>
+
+    <!-- HERO секция -->
+    <section class="hero">
+        <div class="rating">
+            <span class="stars">★★★★☆</span> <span data-i18n="rating_text">4.1 (166 recenzí)</span>
+            <span class="price-badge" data-i18n="price_range">100–200 Kč</span>
+        </div>
+        <h1 data-i18n="hero_title">China Thai</h1>
+        <p data-i18n="hero_desc">Autentická vietnamská a thajská kuchyně v Ostrově. Chuť Asie s úsměvem.</p>
+        <button class="btn" data-i18n="hero_btn">Objednat jídlo</button>
+        <div class="info-row">
+            <span>📍 Jáchymovská 219, 363 01 Ostrov</span>
+            <span>⏱️ <span data-i18n="hours">So–Čt 10:30–21:00 | Pá zavřeno?</span></span>
+            <span>📞 776 138 054</span>
+            <span class="cash-only" data-i18n="cash_only">💵 ONLY CASH / Pouze hotově</span>
+        </div>
+    </section>
+
+    <!-- VÝHODY -->
+    <section id="advantages">
+        <h2 class="section-title" data-i18n="adv_title">Proč zrovna China Thai?</h2>
+        <div class="grid-3">
+            <div class="card"><h3>🍜</h3><h3 data-i18n="adv1_title">Autentické recepty</h3><p data-i18n="adv1_desc">Rodinné receptury z Vietnamu a Thajska, čerstvé suroviny.</p></div>
+            <div class="card"><h3>😊</h3><h3 data-i18n="adv2_title">Přátelský servis</h3><p data-i18n="adv2_desc">Usměvavá obsluha a šéfkuchař, který dělá radost.</p></div>
+            <div class="card"><h3>🚚</h3><h3 data-i18n="adv3_title">Rozvoz i výdej</h3><p data-i18n="adv3_desc">Dovezeme jídlo k vám, nebo si vyzvedněte osobně.</p></div>
+        </div>
+    </section>
+
+    <!-- MENU / POPULARNÍ JÍDLA -->
+    <section id="menu">
+        <h2 class="section-title" data-i18n="menu_title">Nejoblíbenější jídla</h2>
+        <div class="menu-grid">
+            <div class="card"><h3 data-i18n="dish1">Kuřecí Kung Pao 🍗</h3><p data-i18n="dish1_desc">Kuřecí maso, arašídy, chilli, zelenina – pikantní klasika.</p><span>145 Kč</span></div>
+            <div class="card"><h3 data-i18n="dish2">Phở Bò 🍜</h3><p data-i18n="dish2_desc">Hovězí vývar, rýžové nudle, bylinky, hovězí maso.</p><span>169 Kč</span></div>
+            <div class="card"><h3 data-i18n="dish3">Pad Thai</h3><p data-i18n="dish3_desc">Smažené rýžové nudle s krevetami/tofu, vejce, arašídy.</p><span>159 Kč</span></div>
+            <div class="card"><h3 data-i18n="dish4">Vietnamská káva ☕</h3><p data-i18n="dish4_desc">Silná káva s kondenzovaným mlékem, led nebo horká.</p><span>55 Kč</span></div>
+        </div>
+    </section>
+
+    <!-- RECENZE Z GOOGLE (reálné) -->
+    <section id="reviews">
+        <h2 class="section-title" data-i18n="reviews_title">Co říkají hosté</h2>
+        <div class="grid-3">
+            <div class="card review-card"><div class="review-name">⭐ Sammy2015 Gwar</div><p data-i18n="rev1">"Skvělá jídla, úžasný servis. Obsluha a šéfkuchař se vždy usmívají – to vyváží vše. Doporučuji."</p></div>
+            <div class="card review-card"><div class="review-name">⭐ Andrii Pakhomov</div><p data-i18n="rev2">"Dezinfekce u vchodu, ale toaleta za 10 Kč i při objednávce – hanba. Jinak jídlo dobré."</p></div>
+            <div class="card review-card"><div class="review-name">⭐ J H</div><p data-i18n="rev3">"Only cash! Mějte hotovost."</p></div>
+        </div>
+        <div class="section-sub" style="margin-top:20px;">📋 <span data-i18n="more_reviews">Dalších 163 recenzí → 4.1 ⭐ na Google</span></div>
+    </section>
+
+    <!-- ASSORTMENT / DOPLŇKY -->
+    <section id="assortment">
+        <h2 class="section-title" data-i18n="assort_title">Ochutnejte také</h2>
+        <div class="assort-grid">
+            <div class="card"><span>🍢</span><h3 data-i18n="ass1">Summer rolls</h3><p data-i18n="ass1_desc">Čerstvé jarní závitky s krevetami a mátou.</p></div>
+            <div class="card"><span>🍛</span><h3 data-i18n="ass2">Zelené kari</h3><p data-i18n="ass2_desc">Kokosové mléko, lilek, bazalka, kuřecí/tofu.</p></div>
+            <div class="card"><span>🥡</span><h3 data-i18n="ass3">Polévka Tom Yum</h3><p data-i18n="ass3_desc">Pikantní krevetová polévka s citronovou trávou.</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© CHINA THAI — Jáchymovská 219, Ostrov nad Ohří</p>
+        <p>📞 776 138 054 | Pouze hotovost / only cash</p>
+        <p style="font-size:13px; margin-top:6px;">⏱️ Otevřeno: So–Čt 10:30–21:00 | Pá zavřeno</p>
+    </footer>
+</div>
+
+<script>
+    // ========= 1. FIXED ANIMATED BG (asijské motivy) =========
+    const canvas = document.getElementById('asian-bg');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let asianItems = [];
+    const ASIAN_COUNT = 45;
+
+    class AsianElement {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = 20 + Math.random() * 38;
+            this.speedX = (Math.random() - 0.5) * 0.4;
+            this.speedY = (Math.random() - 0.5) * 0.3 + 0.15;
+            this.icons = ["🥟", "🍜", "🥢", "🐉", "🏮", "🍚", "🍤", "🥠"];
+            this.icon = this.icons[Math.floor(Math.random() * this.icons.length)];
+            this.alpha = 0.2 + Math.random() * 0.4;
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x < -70) this.x = canvas.width + 70;
+            if (this.x > canvas.width + 70) this.x = -70;
+            if (this.y < -70) this.y = canvas.height + 70;
+            if (this.y > canvas.height + 70) this.y = -70;
+        }
+        draw() {
+            ctx.font = `${this.size}px "Segoe UI Emoji"`;
+            ctx.globalAlpha = this.alpha;
+            ctx.fillText(this.icon, this.x, this.y);
+            ctx.globalAlpha = 1;
+        }
+    }
+
+    function initAsianBg() {
+        for (let i = 0; i < ASIAN_COUNT; i++) asianItems.push(new AsianElement());
+    }
+    function animateAsianBg() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        asianItems.forEach(i => { i.update(); i.draw(); });
+        requestAnimationFrame(animateAsianBg);
+    }
+    initAsianBg();
+    animateAsianBg();
+
+    // ========= 2. INTRO ANIMATION =========
+    const overlay = document.getElementById('introOverlay');
+    const content = document.querySelector('.site-content');
+    setTimeout(() => {
+        overlay.classList.add('hide');
+        content.style.opacity = '1';
+    }, 1500);
+
+    // ========= 3. MULTILANGUAGE =========
+    const translations = {
+        cz: {
+            rating_text: "4.1 (166 recenzí)",
+            price_range: "100–200 Kč",
+            hero_title: "China Thai",
+            hero_desc: "Autentická vietnamská a thajská kuchyně v Ostrově. Chuť Asie s úsměvem.",
+            hero_btn: "Objednat jídlo",
+            hours: "So–Čt 10:30–21:00 | Pá zavřeno",
+            cash_only: "💵 POUZE HOTOVOST",
+            adv_title: "Proč zrovna China Thai?",
+            adv1_title: "Autentické recepty",
+            adv1_desc: "Rodinné receptury z Vietnamu a Thajska, čerstvé suroviny.",
+            adv2_title: "Přátelský servis",
+            adv2_desc: "Usměvavá obsluha a šéfkuchař, který dělá radost.",
+            adv3_title: "Rozvoz i výdej",
+            adv3_desc: "Dovezeme jídlo k vám, nebo si vyzvedněte osobně.",
+            menu_title: "Nejoblíbenější jídla",
+            dish1: "Kuřecí Kung Pao 🍗",
+            dish1_desc: "Kuřecí maso, arašídy, chilli, zelenina – pikantní klasika.",
+            dish2: "Phở Bò 🍜",
+            dish2_desc: "Hovězí vývar, rýžové nudle, bylinky, hovězí maso.",
+            dish3: "Pad Thai",
+            dish3_desc: "Smažené rýžové nudle s krevetami/tofu, vejce, arašídy.",
+            dish4: "Vietnamská káva ☕",
+            dish4_desc: "Silná káva s kondenzovaným mlékem, led nebo horká.",
+            reviews_title: "Co říkají hosté",
+            rev1: "Skvělá jídla, úžasný servis. Obsluha a šéfkuchař se vždy usmívají – to vyváží vše. Doporučuji.",
+            rev2: "Dezinfekce u vchodu, ale toaleta za 10 Kč i při objednávce – hanba. Jinak jídlo dobré.",
+            rev3: "Only cash! Mějte hotovost.",
+            more_reviews: "Dalších 163 recenzí → 4.1 ⭐ na Google",
+            assort_title: "Ochutnejte také",
+            ass1: "Summer rolls",
+            ass1_desc: "Čerstvé jarní závitky s krevetami a mátou.",
+            ass2: "Zelené kari",
+            ass2_desc: "Kokosové mléko, lilek, bazalka, kuřecí/tofu.",
+            ass3: "Polévka Tom Yum",
+            ass3_desc: "Pikantní krevetová polévka s citronovou trávou."
+        },
+        en: {
+            rating_text: "4.1 (166 reviews)",
+            price_range: "100–200 Kč",
+            hero_title: "China Thai",
+            hero_desc: "Authentic Vietnamese & Thai cuisine in Ostrov. Taste of Asia with a smile.",
+            hero_btn: "Order food",
+            hours: "Sat–Thu 10:30am–9pm | Fri closed",
+            cash_only: "💵 CASH ONLY",
+            adv_title: "Why China Thai?",
+            adv1_title: "Authentic recipes",
+            adv1_desc: "Family recipes from Vietnam & Thailand, fresh ingredients.",
+            adv2_title: "Friendly service",
+            adv2_desc: "Smiling staff and chef who makes you happy.",
+            adv3_title: "Delivery & pickup",
+            adv3_desc: "We deliver or you can pick up.",
+            menu_title: "Most popular dishes",
+            dish1: "Chicken Kung Pao 🍗",
+            dish1_desc: "Chicken, peanuts, chili, veggies – spicy classic.",
+            dish2: "Phở Bò 🍜",
+            dish2_desc: "Beef broth, rice noodles, herbs, beef slices.",
+            dish3: "Pad Thai",
+            dish3_desc: "Stir-fried rice noodles with shrimp/tofu, egg, peanuts.",
+            dish4: "Vietnamese coffee ☕",
+            dish4_desc: "Strong coffee with condensed milk, iced or hot.",
+            reviews_title: "What guests say",
+            rev1: "Great food, amazing service. The waitress and chef always smile – makes up for everything. I recommend.",
+            rev2: "Disinfection at entrance, but toilet for 10 CZK even when ordering – shame. Food good though.",
+            rev3: "Only cash! Have cash ready.",
+            more_reviews: "163 more reviews → 4.1 ⭐ on Google",
+            assort_title: "Also try",
+            ass1: "Summer rolls",
+            ass1_desc: "Fresh spring rolls with shrimp and mint.",
+            ass2: "Green curry",
+            ass2_desc: "Coconut milk, eggplant, basil, chicken/tofu.",
+            ass3: "Tom Yum soup",
+            ass3_desc: "Spicy shrimp soup with lemongrass."
+        },
+        de: {
+            rating_text: "4.1 (166 Bewertungen)",
+            price_range: "100–200 Kč",
+            hero_title: "China Thai",
+            hero_desc: "Authentische vietnamesisch-thailändische Küche in Ostrov. Geschmack Asiens mit einem Lächeln.",
+            hero_btn: "Essen bestellen",
+            hours: "Sa–Do 10:30–21 Uhr | Fr geschlossen",
+            cash_only: "💵 NUR BAR",
+            adv_title: "Warum China Thai?",
+            adv1_title: "Authentische Rezepte",
+            adv1_desc: "Familienrezepte aus Vietnam & Thailand, frische Zutaten.",
+            adv2_title: "Freundlicher Service",
+            adv2_desc: "Lächelnde Bedienung und Koch, der Freude bereitet.",
+            adv3_title: "Lieferung & Abholung",
+            adv3_desc: "Wir liefern oder Sie holen ab.",
+            menu_title: "Beliebteste Gerichte",
+            dish1: "Hühnchen Kung Pao 🍗",
+            dish1_desc: "Huhn, Erdnüsse, Chili, Gemüse – würziger Klassiker.",
+            dish2: "Phở Bò 🍜",
+            dish2_desc: "Rinderbrühe, Reisnudeln, Kräuter, Rindfleisch.",
+            dish3: "Pad Thai",
+            dish3_desc: "Gebratene Reisnudeln mit Garnelen/Tofu, Ei, Erdnüsse.",
+            dish4: "Vietnamesischer Kaffee ☕",
+            dish4_desc: "Starker Kaffee mit Kondensmilch, kalt oder heiß.",
+            reviews_title: "Was Gäste sagen",
+            rev1: "Tolles Essen, großartiger Service. Bedienung und Chef lächeln immer – macht alles wett. Empfehlung.",
+            rev2: "Desinfektion am Eingang, aber Toilette für 10 Kč selbst bei Bestellung – peinlich. Essen gut.",
+            rev3: "Nur Bargeld! Bitte dabei haben.",
+            more_reviews: "163 weitere Bewertungen → 4.1 ⭐ auf Google",
+            assort_title: "Probieren Sie auch",
+            ass1: "Summer rolls",
+            ass1_desc: "Frische Frühlingsrollen mit Garnelen und Minze.",
+            ass2: "Grünes Curry",
+            ass2_desc: "Kokosmilch, Aubergine, Basilikum, Huhn/Tofu.",
+            ass3: "Tom Yum Suppe",
+            ass3_desc: "Scharfe Garnelensuppe mit Zitronengras."
+        },
+        ru: {
+            rating_text: "4.1 (166 отзывов)",
+            price_range: "100–200 Kč",
+            hero_title: "China Thai",
+            hero_desc: "Аутентичная вьетнамская и тайская кухня в Острове. Вкус Азии с улыбкой.",
+            hero_btn: "Заказать еду",
+            hours: "Сб–Чт 10:30–21:00 | Пт закрыто",
+            cash_only: "💵 ТОЛЬКО НАЛИЧНЫЕ",
+            adv_title: "Почему China Thai?",
+            adv1_title: "Аутентичные рецепты",
+            adv1_desc: "Семейные рецепты из Вьетнама и Таиланда, свежие продукты.",
+            adv2_title: "Приветливый сервис",
+            adv2_desc: "Улыбчивый персонал и повар, который радует.",
+            adv3_title: "Доставка и самовывоз",
+            adv3_desc: "Привезем еду к вам или заберите сами.",
+            menu_title: "Самые популярные блюда",
+            dish1: "Курица Кунг Пао 🍗",
+            dish1_desc: "Курица, арахис, чили, овощи – пикантная классика.",
+            dish2: "Фо Бо 🍜",
+            dish2_desc: "Говяжий бульон, рисовая лапша, зелень, говядина.",
+            dish3: "Пад Тай",
+            dish3_desc: "Жареная рисовая лапша с креветками/тофу, яйцо, арахис.",
+            dish4: "Вьетнамский кофе ☕",
+            dish4_desc: "Крепкий кофе со сгущенным молоком, со льдом или горячий.",
+            reviews_title: "Что говорят гости",
+            rev1: "Отличная еда, великолепное обслуживание. Официантка и шеф-повар всегда улыбаются – это компенсирует всё. Рекомендую.",
+            rev2: "Дезинфекция у входа, но туалет за 10 крон даже при заказе – позор. Еда хорошая.",
+            rev3: "Только наличные! Имейте при себе наличные.",
+            more_reviews: "Ещё 163 отзыва → 4.1 ⭐ на Google",
+            assort_title: "Попробуйте также",
+            ass1: "Летние роллы",
+            ass1_desc: "Свежие весенние роллы с креветками и мятой.",
+            ass2: "Зеленое карри",
+            ass2_desc: "Кокосовое молоко, баклажан, базилик, курица/тофу.",
+            ass3: "Суп Том Ям",
+            ass3_desc: "Острый креветочный суп с лимонником."
+        }
+    };
+
+    let currentLang = localStorage.getItem('chinaThaiLang') || 'cz';
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('chinaThaiLang', lang);
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key] !== undefined) {
+                el.innerHTML = translations[lang][key];
+            }
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+    });
+    setLanguage(currentLang);
+</script>
+</body>
+</html>
